@@ -32,30 +32,24 @@ void setup()
     pinMode(led_xanh1, OUTPUT); 
     pinMode(led_vang1, OUTPUT);
 }
- 
 void loop()
 {   
     digitalWrite(led_do1, HIGH);
   	digitalWrite(led_do2, HIGH);
-    
   // do o may 1
     unsigned long duration1; 
     int distance1;  
     bool d1 = false;
-    
     digitalWrite(trig1,0);   
     delayMicroseconds(2);
     digitalWrite(trig1,1);  
     delayMicroseconds(5);   
     digitalWrite(trig1,0); 
-    
     // Đo độ rộng xung HIGH ở chân echo. 
     duration1 = pulseIn(echo1,HIGH);  
     // Tính khoảng cách đến vật.
     distance1 = duration1*0.034/2;
     if (distance1 <= 10 && distance1>=3) d1 = true;
-
-  
   //do o  may 4
     unsigned long duration4; 
     int distance4;  
@@ -66,7 +60,6 @@ void loop()
     digitalWrite(trig4, HIGH);  
     delayMicroseconds(5);   
     digitalWrite(trig4, LOW); 
-    
     // Đo độ rộng xung HIGH ở chân echo. 
     duration4 = pulseIn(echo4,HIGH);  
     // Tính khoảng cách đến vật.
@@ -103,35 +96,28 @@ void loop()
     unsigned long duration3; 
     int distance3; 
     bool d3 = false;
-    
     digitalWrite(trig3,0);   
     delayMicroseconds(2);
     digitalWrite(trig3,1);  
     delayMicroseconds(5);   
     digitalWrite(trig3,0); 
-    
     // Đo độ rộng xung HIGH ở chân echo. 
     duration3 = pulseIn(echo3,HIGH);  
-    // Tính khoảng cách đến vật.
     distance3 = duration3*0.034/2;
   if (distance3 <= 10 && distance3>=3) d3 = true;
   // do o may thu 2
     unsigned long duration2; 
     int distance2; 
     bool d2 = false;
-    
     digitalWrite(trig2,0);   
     delayMicroseconds(2);
     digitalWrite(trig2,1);  
     delayMicroseconds(5);   
     digitalWrite(trig2,0); 
-    
     // Đo độ rộng xung HIGH ở chân echo. 
     duration2 = pulseIn(echo2,HIGH);  
-    // Tính khoảng cách đến vật.
     distance2 = duration2*0.034/2;
   if (distance2 <= 10 && distance2>=3) d2 = true;
-  
   if (d2 == true){
     digitalWrite(led_do1, HIGH);
     digitalWrite(led_xanh2, HIGH);
@@ -145,7 +131,6 @@ void loop()
     delay(1000);
     d2 = false;
   }
-  
   if (d3 == true){
     digitalWrite(led_do1, HIGH);
     digitalWrite(led_xanh2, HIGH);
@@ -160,17 +145,13 @@ void loop()
     d3 = false;
   }
   Serial.print("-------------"); Serial.println(d);
-  
     Serial.print("Distance 1: ");
     Serial.println(distance1);
   Serial.print("Distance 2: ");
     Serial.println(distance2);
-    
   Serial.print("Distance 3: ");
     Serial.println(distance3);
-    
     Serial.print("Distance 4: ");
     Serial.println(distance4);
     d = d+1;
-
 }
