@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM 11A4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --accent: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 30px; }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn.active { background: white; color: var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+        .container { max-width: 1000px; margin: 25px auto; padding: 0 15px; }
+
+        .section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        h2 { margin-bottom: 20px; color: var(--primary); display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+
+        /* Style Bảng Linh Kiện */
+        .table-responsive { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+
+        th { background-color: #f1f5f9; color: var(--text); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+
+        tr:hover { background-color: #f8fafc; }
+
+        .buy-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+        }
+
+        .buy-link:hover { text-decoration: underline; }
+
+        /* Code & Ảnh */
+        .img-container img { width: 100%; border-radius: 10px; }
+        pre { background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; }
+
+        .btn-copy {
+            margin-top: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-btn { padding: 8px 10px; font-size: 0.75rem; }
+            .card { padding: 15px; }
+            h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>STEM 11A4</h1>
+    <nav>
+        <button class="nav-btn active" onclick="showSection('circuit', this)"><i class="fas fa-project-diagram"></i> Ảnh Mạch</button>
+        <button class="nav-btn" onclick="showSection('parts', this)"><i class="fas fa-list"></i> Linh Kiện</button>
+        <button class="nav-btn" onclick="showSection('code', this)"><i class="fas fa-code"></i> Code</button>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="circuit" class="section active">
+        <div class="card">
+            <h2><i class="fas fa-microchip"></i> Sơ Đồ Nguyên Lý</h2>
+            <div class="img-container">
+                <img src="mach.png" alt="Sơ đồ mạch">
+            </div>
+            <p style="margin-top:15px; font-size: 0.9rem; color: #64748b;">Mô tả: Sơ đồ lắp đặt các linh kiện điều khiển hệ thống giao thông thông minh.</p>
+        </div>
+    </section>
+
+    <section id="parts" class="section">
+        <div class="card">
+            <h2><i class="fas fa-table"></i> Danh Sách Linh Kiện</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">STT</th>
+                            <th>Tên linh kiện</th>
+                            <th>Chức năng</th>
+                            <th style="width: 100px;">Số lượng</th>
+                            <th style="width: 150px;">Link mua</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Arduino Uno R3</strong></td>
+                            <td>Bộ điều khiển trung tâm, xử lý logic chương trình</td>
+                            <td>01 cái</td>
+                            <td><a href="https://shopee.vn/M%E1%BA%A1ch-Arduino-Uno-R3-ATmega328P-CH340-(SMD-Chip-D%C3%A1n)-i.1510124588.27181560274?extraParams=%7B%22display_model_id%22%3A234028082385%2C%22model_selection_logic%22%3A3%7D&sp_atk=af12dadd-d5c8-48e9-ab50-ed6a0dc6114f&xptdk=af12dadd-d5c8-48e9-ab50-ed6a0dc6114f" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><strong>Cảm biến HC-SR04</strong></td>
+                            <td>Phát hiện vật cản và đo khoảng cách xe cộ</td>
+                            <td>04 cái</td>
+                            <td><a href="https://shopee.vn/M%C3%B4-%C4%90un-C%E1%BA%A3m-Bi%E1%BA%BFn-S%C3%B3ng-Si%C3%AAu-%C3%82m-HC-SR04-HCSR04-Chuy%C3%AAn-D%E1%BB%A5ng-D%C3%A0nh-Cho-Arduino-HC-SR04-HCSR04-i.820808044.21125007846?extraParams=%7B%22display_model_id%22%3A173728015311%2C%22model_selection_logic%22%3A3%7D&sp_atk=4806e47f-caec-4993-9bd2-047b1bb5556b&xptdk=4806e47f-caec-4993-9bd2-047b1bb5556b" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Cụm đèn giao thông</strong></td>
+                            <td>Hiển thị trạng thái tín hiệu (Xanh, Vàng, Đỏ)</td>
+                            <td>04 cái</td>
+                            <td><a href="https://shopee.vn/Module-%C4%91%C3%A8n-giao-th%C3%B4ng-LED-3-m%C3%A0u-TH210-i.310609561.5764696215?extraParams=%7B%22display_model_id%22%3A22752090620%2C%22model_selection_logic%22%3A3%7D&sp_atk=a39585bb-fa07-49b5-bdb2-4cdef2abb2c1&xptdk=a39585bb-fa07-49b5-bdb2-4cdef2abb2c1" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Dây cắm</strong></td>
+                            <td>Kết nối tín hiệu giữa linh kiện và Arduino</td>
+                            <td>>60 dây</td>
+                            <td><a href="https://shopee.vn/20-s%E1%BB%A3i-d%C3%A2y-c%E1%BA%AFm-breakboard-%C4%91%E1%BB%B1c-%C4%91%E1%BB%B1c-%C4%91%E1%BB%B1c-c%C3%A1i-c%C3%A1i-c%C3%A1i-(chi%E1%BB%81u-d%C3%A0i-20cm)-i.142343169.2705440759?extraParams=%7B%22display_model_id%22%3A6401322815%2C%22model_selection_logic%22%3A3%7D&sp_atk=b0c8429d-a840-431e-8324-d05b9991c2c9&xptdk=b0c8429d-a840-431e-8324-d05b9991c2c9" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Pin Panasonic</strong></td>
+                            <td>Cấp nguồn điện năng cho toàn bộ hệ thống</td>
+                            <td>01 viên</td>
+                            <td><a href="https://shopee.vn/Pin-Vu%C3%B4ng-9V-Panasonic-Ti%E1%BB%87n-D%E1%BB%A5ng-Cho-Microphone-Ghi-Ta-%C4%90i%E1%BB%87n-i.727739105.18061517491?extraParams=%7B%22display_model_id%22%3A193145352321%2C%22model_selection_logic%22%3A3%7D&rModelId=193145352321&sp_atk=e452947e-430c-4c75-9bc3-e41503fbcf95&vItemId=41974623220&vModelId=281996081767&vShopId=1506174776&xptdk=e452947e-430c-4c75-9bc3-e41503fbcf95" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Breadboard</strong></td>
+                            <td>Bảng cắm thử nghiệm giúp kết nối mạch không cần hàn</td>
+                            <td>02 cái</td>
+                            <td><a href="https://shopee.vn/Breadboard-C%E1%BA%AFm-Linh-Ki%E1%BB%87n-Mini-SYB-170-i.16504852.14699233870?extraParams=%7B%22display_model_id%22%3A88757799517%2C%22model_selection_logic%22%3A3%7D&sp_atk=17596981-964b-48b7-bf87-243479f0389f&xptdk=17596981-964b-48b7-bf87-243479f0389f" class="buy-link">Xem Shop <i class="fas fa-external-link-alt"></i></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="code" class="section">
+        <div class="card">
+            <h2><i class="fas fa-terminal"></i> Mã Nguồn Chương Trình</h2>
+            <pre id="code-block">
+const int trig2 = 10;    // trig của cb2
+const int echo2 = 11;     
+const int led_do2 = 7;
+const int led_xanh2 = 9;
+const int led_vang2 = 8;
+const int trig3 = 5;    // trig của cb3
+const int echo3 = 6;   
+//------------------------------------------------------------
+const int trig1 = 12;    // trig của cb1
+const int echo1 = 13;     
+const int led_do1 = A2;
+const int led_xanh1 = A4;
+const int led_vang1 = A3;
+const int trig4 = 3;  // tương đương d 18
+const int echo4 = 4;  // tương đương d 19
+int d = 1;
+void setup()
+{
+    Serial.begin(9600);     
+    pinMode(trig2,OUTPUT);  
+    pinMode(echo2,INPUT); 
+    pinMode(led_do2, OUTPUT); 
+    pinMode(led_xanh2, OUTPUT); 
+    pinMode(led_vang2, OUTPUT); 
+    pinMode(trig1,OUTPUT);  
+    pinMode(echo1,INPUT); 
+    pinMode(trig3,OUTPUT);  
+    pinMode(echo3,INPUT); 
+    pinMode(trig4,OUTPUT);  
+    pinMode(echo4,INPUT); 
+    pinMode(led_do1, OUTPUT); 
+    pinMode(led_xanh1, OUTPUT); 
+    pinMode(led_vang1, OUTPUT);
+}
+ 
+void loop()
+{   
+    digitalWrite(led_do1, HIGH);
+  	digitalWrite(led_do2, HIGH);
+    
+  // do o may 1
+    unsigned long duration1; 
+    int distance1;  
+    bool d1 = false;
+    
+    digitalWrite(trig1,0);   
+    delayMicroseconds(2);
+    digitalWrite(trig1,1);  
+    delayMicroseconds(5);   
+    digitalWrite(trig1,0); 
+    
+    // Đo độ rộng xung HIGH ở chân echo. 
+    duration1 = pulseIn(echo1,HIGH);  
+    // Tính khoảng cách đến vật.
+    distance1 = duration1*0.034/2;
+    if (distance1 <= 10 && distance1>=3) d1 = true;
+
+  
+  //do o  may 4
+    unsigned long duration4; 
+    int distance4;  
+    bool d4 = false;
+    
+    digitalWrite(trig4, LOW);   
+    delayMicroseconds(2);
+    digitalWrite(trig4, HIGH);  
+    delayMicroseconds(5);   
+    digitalWrite(trig4, LOW); 
+    
+    // Đo độ rộng xung HIGH ở chân echo. 
+    duration4 = pulseIn(echo4,HIGH);  
+    // Tính khoảng cách đến vật.
+    distance4 = duration4*0.034/2;
+    if (distance4 <= 10 && distance4>=3) d4 = true;
+  // - tính toán
+  if (d1 == true){
+    digitalWrite(led_do2, HIGH);
+    digitalWrite(led_xanh1, HIGH);
+    digitalWrite(led_do1, LOW);
+    delay(10000);
+    digitalWrite(led_vang1, HIGH);
+    digitalWrite(led_xanh1, LOW);
+    delay(4000);
+    digitalWrite(led_vang1, LOW);
+    digitalWrite(led_do1, HIGH);
+    delay(1000);
+    d1 = false;
+  }
+  if (d4 == true){
+    digitalWrite(led_do2, HIGH);
+    digitalWrite(led_xanh1, HIGH);
+    digitalWrite(led_do1, LOW);
+    delay(10000);
+    digitalWrite(led_vang1, HIGH);
+    digitalWrite(led_xanh1, LOW);
+    delay(4000);
+    digitalWrite(led_vang1, LOW);
+    digitalWrite(led_do1, HIGH);
+    delay(1000);
+    d1 = false;
+  }
+  // do o may thu 3
+    unsigned long duration3; 
+    int distance3; 
+    bool d3 = false;
+    
+    digitalWrite(trig3,0);   
+    delayMicroseconds(2);
+    digitalWrite(trig3,1);  
+    delayMicroseconds(5);   
+    digitalWrite(trig3,0); 
+    
+    // Đo độ rộng xung HIGH ở chân echo. 
+    duration3 = pulseIn(echo3,HIGH);  
+    // Tính khoảng cách đến vật.
+    distance3 = duration3*0.034/2;
+  if (distance3 <= 10 && distance3>=3) d3 = true;
+  // do o may thu 2
+    unsigned long duration2; 
+    int distance2; 
+    bool d2 = false;
+    
+    digitalWrite(trig2,0);   
+    delayMicroseconds(2);
+    digitalWrite(trig2,1);  
+    delayMicroseconds(5);   
+    digitalWrite(trig2,0); 
+    
+    // Đo độ rộng xung HIGH ở chân echo. 
+    duration2 = pulseIn(echo2,HIGH);  
+    // Tính khoảng cách đến vật.
+    distance2 = duration2*0.034/2;
+  if (distance2 <= 10 && distance2>=3) d2 = true;
+  
+  if (d2 == true){
+    digitalWrite(led_do1, HIGH);
+    digitalWrite(led_xanh2, HIGH);
+    digitalWrite(led_do2, LOW);
+    delay(10000);
+    digitalWrite(led_vang2, HIGH);
+    digitalWrite(led_xanh2, LOW);
+    delay(4000);
+    digitalWrite(led_vang2, LOW);
+    digitalWrite(led_do2, HIGH);
+    delay(1000);
+    d2 = false;
+  }
+  
+  if (d3 == true){
+    digitalWrite(led_do1, HIGH);
+    digitalWrite(led_xanh2, HIGH);
+    digitalWrite(led_do2, LOW);
+    delay(10000);
+    digitalWrite(led_vang2, HIGH);
+    digitalWrite(led_xanh2, LOW);
+    delay(4000);
+    digitalWrite(led_vang2, LOW);
+    digitalWrite(led_do2, HIGH);
+    delay(1000);
+    d3 = false;
+  }
+  Serial.print("-------------"); Serial.println(d);
+  
+    Serial.print("Distance 1: ");
+    Serial.println(distance1);
+  Serial.print("Distance 2: ");
+    Serial.println(distance2);
+    
+  Serial.print("Distance 3: ");
+    Serial.println(distance3);
+    
+    Serial.print("Distance 4: ");
+    Serial.println(distance4);
+    d = d+1;
+
+}
+            </pre>
+            <button class="btn-copy" onclick="copyCode()"><i class="fas fa-copy"></i> Sao chép mã</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    function showSection(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyCode() {
+        const code = document.getElementById('code-block').innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            alert('Đã sao chép mã nguồn!');
+        });
+    }
+</script>
+
+</body>
+</html>
